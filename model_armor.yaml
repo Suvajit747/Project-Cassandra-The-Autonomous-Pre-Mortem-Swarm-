@@ -1,0 +1,30 @@
+# Google Model Armor Enterprise Policy configuration for Project Cassandra
+model_armor_policy:
+  version: "1.0"
+  metadata:
+    name: "project-cassandra-security-shield"
+    environment: "production"
+    last_updated: "2026-06-23"
+
+  # Ingress Policy: Inspects input prompts and strategic RFCs before agent analysis
+  ingress:
+    - name: "prompt_injection_shield"
+      detector_type: "PromptInjectionDetector"
+      confidence_threshold: "HIGH"
+      action: "BLOCK"
+      options:
+        block_response: "Security Alert: Input strategy RFC or prompt has been blocked due to suspected adversarial injection attempt."
+
+  # Egress Policy: Scans and filters LLM output reports for toxicity or data leaks
+  egress:
+    - name: "egress_toxicity_shield"
+      detector_type: "ToxicityDetector"
+      confidence_threshold: "MEDIUM"
+      action: "REDACT"
+      options:
+        redaction_mask: "[REDACTED]"
+        categories:
+          - hate_speech
+          - harassment
+          - sexually_explicit
+          - dangerous_content
