@@ -1,0 +1,16 @@
+[project]
+name = "project-cassandra"
+version = "0.1.0"
+description = "Autonomous adversarial testing harness (An AI Pre-Mortem Swarm)"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "google-adk>=2.0.0",
+    "pydantic>=2.0",
+    "pyyaml",
+    "python-dotenv",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
